@@ -19,6 +19,21 @@ def stock_items():
 
 
 class ShellDataTest(unittest.TestCase):
+    def test_grouping_retains_settings_from_newer_accounts_menus(self):
+        stock = [
+            {"type": "Section Break", "label": "Setup"},
+        ]
+        stock.extend(
+            {"type": "Link", "label": name, "link_type": "DocType", "link_to": name}
+            for name in ("Subscription Settings", "Currency Exchange Settings")
+        )
+        self.assertEqual(ML.moved_item_coverage(stock), [])
+        self.assertEqual(len(ML.hide_rows(stock)), 3)
+        setup = next(shell for shell in ML.SHELLS if shell["name"] == "Accounts Setup")
+        targets = {(item.get("link_type"), item.get("link_to")) for item in setup["items"]}
+        for name in ("Subscription Settings", "Currency Exchange Settings"):
+            self.assertIn(("DocType", name), targets)
+
     def test_five_shells_with_unique_routable_names(self):
         names = ML.shell_names()
         self.assertEqual(names, ["Invoicing", "Banking", "Taxes", "Budget", "Accounts Setup"])

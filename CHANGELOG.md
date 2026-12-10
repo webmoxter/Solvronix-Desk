@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.3.1] — 2026-12-10 — Preserve Accounts settings in grouped menus
+
+### Fixed
+- Keep Subscription Settings and Currency Exchange Settings accessible from Accounts Setup when the stock Accounts Setup section is grouped on newer ERPNext v16 releases.
+- Add an independent regression case alongside the complete stock-menu coverage check.
+
 ## [3.3.0] — 2026-11-26 — Your own app & module names, Hide/Show switch, ERPNext CRM in navigation
 
 A feature release from issue #34. No Frappe version is dropped.

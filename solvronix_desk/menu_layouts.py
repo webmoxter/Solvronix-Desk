@@ -152,6 +152,8 @@ SHELLS = (
             _link("Mode of Payment", "Mode of Payment"),
             _link("Payment Terms Template", "Payment Terms Template"),
             _link("Currency Exchange", "Currency Exchange"),
+            _link("Subscription Settings", "Subscription Settings"),
+            _link("Currency Exchange Settings", "Currency Exchange Settings"),
             _link("Settings", "Accounts Settings"),
         ],
     },
